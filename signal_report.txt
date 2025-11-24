@@ -1,0 +1,61 @@
+
+========================================
+📢 SİNYAL GEÇİŞLERİ: ASELS
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+   🔻 2024-10-02: SATIM BAŞLADI (1 -> 0) | Fiyat: 56.11 TL
+   🟢 2024-10-30: ALIM BAŞLADI (0 -> 1) | Fiyat: 61.40 TL
+   🔻 2025-11-04: SATIM BAŞLADI (1 -> 0) | Fiyat: 197.30 TL
+
+========================================
+📢 SİNYAL GEÇİŞLERİ: BIMAS
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+   🔻 2024-09-26: SATIM BAŞLADI (1 -> 0) | Fiyat: 521.71 TL
+   🟢 2024-12-09: ALIM BAŞLADI (0 -> 1) | Fiyat: 513.85 TL
+   🔻 2025-02-24: SATIM BAŞLADI (1 -> 0) | Fiyat: 506.52 TL
+   🟢 2025-05-12: ALIM BAŞLADI (0 -> 1) | Fiyat: 489.78 TL
+   🔻 2025-05-23: SATIM BAŞLADI (1 -> 0) | Fiyat: 469.11 TL
+   🟢 2025-05-26: ALIM BAŞLADI (0 -> 1) | Fiyat: 476.25 TL
+   🔻 2025-06-20: SATIM BAŞLADI (1 -> 0) | Fiyat: 465.67 TL
+   🟢 2025-07-02: ALIM BAŞLADI (0 -> 1) | Fiyat: 508.10 TL
+   🔻 2025-09-08: SATIM BAŞLADI (1 -> 0) | Fiyat: 483.29 TL
+   🟢 2025-09-22: ALIM BAŞLADI (0 -> 1) | Fiyat: 542.00 TL
+
+========================================
+📢 SİNYAL GEÇİŞLERİ: EREGL
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+   🟢 2024-09-26: ALIM BAŞLADI (0 -> 1) | Fiyat: 25.36 TL
+   🔻 2024-10-08: SATIM BAŞLADI (1 -> 0) | Fiyat: 23.60 TL
+   🟢 2024-11-11: ALIM BAŞLADI (0 -> 1) | Fiyat: 25.24 TL
+   🔻 2024-12-23: SATIM BAŞLADI (1 -> 0) | Fiyat: 24.73 TL
+   🟢 2025-03-07: ALIM BAŞLADI (0 -> 1) | Fiyat: 24.57 TL
+   🔻 2025-03-21: SATIM BAŞLADI (1 -> 0) | Fiyat: 20.90 TL
+   🟢 2025-05-05: ALIM BAŞLADI (0 -> 1) | Fiyat: 23.81 TL
+   🔻 2025-09-09: SATIM BAŞLADI (1 -> 0) | Fiyat: 26.26 TL
+   🟢 2025-09-22: ALIM BAŞLADI (0 -> 1) | Fiyat: 29.62 TL
+   🔻 2025-10-09: SATIM BAŞLADI (1 -> 0) | Fiyat: 28.00 TL
+
+========================================
+📢 SİNYAL GEÇİŞLERİ: GARAN
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+   🔻 2024-10-07: SATIM BAŞLADI (1 -> 0) | Fiyat: 109.74 TL
+   🟢 2024-10-09: ALIM BAŞLADI (0 -> 1) | Fiyat: 115.82 TL
+   🔻 2024-10-10: SATIM BAŞLADI (1 -> 0) | Fiyat: 113.41 TL
+   🟢 2024-10-11: ALIM BAŞLADI (0 -> 1) | Fiyat: 115.14 TL
+   🔻 2024-10-14: SATIM BAŞLADI (1 -> 0) | Fiyat: 112.35 TL
+   🟢 2024-11-26: ALIM BAŞLADI (0 -> 1) | Fiyat: 116.20 TL
+   🔻 2025-02-03: SATIM BAŞLADI (1 -> 0) | Fiyat: 120.16 TL
+   🟢 2025-03-04: ALIM BAŞLADI (0 -> 1) | Fiyat: 132.79 TL
+   🔻 2025-03-20: SATIM BAŞLADI (1 -> 0) | Fiyat: 113.02 TL
+   🟢 2025-06-05: ALIM BAŞLADI (0 -> 1) | Fiyat: 116.10 TL
+   🔻 2025-10-03: SATIM BAŞLADI (1 -> 0) | Fiyat: 135.70 TL
+
+========================================
+📢 SİNYAL GEÇİŞLERİ: SAHOL
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+   🔻 2024-10-02: SATIM BAŞLADI (1 -> 0) | Fiyat: 85.49 TL
+   🟢 2024-12-03: ALIM BAŞLADI (0 -> 1) | Fiyat: 90.07 TL
+   🔻 2025-02-25: SATIM BAŞLADI (1 -> 0) | Fiyat: 89.49 TL
+   🟢 2025-03-04: ALIM BAŞLADI (0 -> 1) | Fiyat: 98.46 TL
+   🔻 2025-03-20: SATIM BAŞLADI (1 -> 0) | Fiyat: 85.82 TL
+   🟢 2025-06-30: ALIM BAŞLADI (0 -> 1) | Fiyat: 89.65 TL
+   🔻 2025-09-03: SATIM BAŞLADI (1 -> 0) | Fiyat: 86.10 TL
