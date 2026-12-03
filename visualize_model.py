@@ -5,6 +5,7 @@ from pycaret.classification import load_model, predict_model
 import os
 
 def visualize_multiple_stocks():
+    os.makedirs('reports', exist_ok=True)
     print("="*60)
     print("📊 TOPLU MODEL TAHMİN VE SİNYAL ANALİZİ")
     print("="*60)
@@ -107,7 +108,7 @@ def visualize_multiple_stocks():
             plt.gca().xaxis.set_major_locator(mdates.MonthLocator(interval=2))
             plt.gcf().autofmt_xdate()
 
-            filename = f'Prediction_{stock}.png'
+            filename = os.path.join('reports', f'Prediction_{stock}.png')
             plt.savefig(filename, dpi=300, bbox_inches='tight')
             print(f"   ✅ Grafik: {filename}")
             plt.close()
@@ -116,11 +117,11 @@ def visualize_multiple_stocks():
             print(f"   ❌ Hata: {e}")
 
     # Raporu dosyaya kaydet
-    with open('signal_report.txt', 'w', encoding='utf-8') as f:
+    with open(os.path.join('reports', 'signal_report.txt'), 'w', encoding='utf-8') as f:
         f.write("\n".join(full_report))
     
     print("\n" + "="*60)
-    print(f"📄 Detaylı sinyal raporu kaydedildi: signal_report.txt")
+    print(f"📄 Detaylı sinyal raporu kaydedildi: reports/signal_report.txt")
     print("="*60)
     
     # Raporun özetini ekrana bas

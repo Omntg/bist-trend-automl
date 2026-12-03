@@ -20,12 +20,16 @@ Ham fiyat tablosu → teknik göstergeler ve gecikmeli öznitelikler → PyCaret
 ## Depodaki çıktılar
 
 - [Karışıklık matrisi](Confusion%20Matrix.png) ve [öznitelik önem grafiği](Feature%20Importance.png)
-- [ASELS tahmin grafiği](Prediction_ASELS.png) ve [sinyal raporu](signal_report.txt)
-- [Referans sinyallerle karşılaştırma](comparison_report.txt)
+- [ASELS tahmin grafiği](reports/Prediction_ASELS.png) ve [sinyal raporu](reports/signal_report.txt)
+- [Referans sinyallerle karşılaştırma](reports/comparison_report.txt)
 
 Grafikte fiyat serisi üzerinde modelin sınıf değiştirdiği noktalar işaretlenir. Yukarıdaki karşılaştırma raporu bu noktaların kural tabanlı referansa göre zamanlamasını gösterir.
 
-![ASELS fiyat serisi üzerinde modelin tahmin ettiği yön değişimleri](Prediction_ASELS.png)
+![ASELS fiyat serisi üzerinde modelin tahmin ettiği yön değişimleri](reports/Prediction_ASELS.png)
+
+## Klasör yapısı
+
+Eğitim, öznitelik üretimi ve raporlama betikleri kök dizindedir. Hisse bazlı grafikler ve metin raporları `reports/` dizinine yazılır.
 
 ## Yerel çalıştırma
 

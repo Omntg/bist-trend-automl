@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 from pycaret.classification import load_model, predict_model
 import datetime
@@ -125,10 +127,12 @@ def compare_model_vs_reality():
                 report_lines.append(f"{ref_str:<25} | {'(Sinyal Yok)':<25} | ❌ KAÇIRDI")
 
     # Dosyaya Kaydet
-    with open('comparison_report.txt', 'w', encoding='utf-8') as f:
+    report_path = Path('reports/comparison_report.txt')
+    report_path.parent.mkdir(exist_ok=True)
+    with report_path.open('w', encoding='utf-8') as f:
         f.write("\n".join(report_lines))
         
-    print("\n✅ Karşılaştırma raporu oluşturuldu: comparison_report.txt")
+    print("\n✅ Karşılaştırma raporu oluşturuldu: reports/comparison_report.txt")
     print("\n--- ÖRNEK ÇIKTI (İLK 15 SATIR) ---")
     print("\n".join(report_lines[:15]))
 
