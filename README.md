@@ -1,0 +1,30 @@
+# PYMU · Hisse Trendi Tahmini ve AutoML
+
+BIST hisse verilerinden teknik göstergeler çıkaran ve **üç işlem günü sonrasındaki trend sınıfını** tahmin eden bir Python projesi. PyCaret ile sınıflandırıcıları karşılaştırır, seçilen modeli kaydeder ve modelin yön değişimlerini kural tabanlı referansla karşılaştırır.
+
+## Nasıl çalışıyor?
+
+1. [generate_ml_features.py](generate_ml_features.py), her hisseyi tarihe göre sıralar. FINH, KAMA, BlueLine, HHLL, OVT, LRB ve ZLMA temelli özniteliklerin yanı sıra bir, iki ve üç dönem gecikmeli değerleri hesaplar.
+2. Aynı betik, kural tabanlı mevcut trendi üç satır ileriye bakarak `TARGET_3D` etiketi olarak atar. Böylece tahmin hedefi gelecekteki trend sınıfıdır.
+3. [autoML.py](autoML.py), karıştırmasız %80 eğitim bölümü ve zaman sıralı çapraz doğrulama kullanır. Modelleri F1 skoruyla karşılaştırıp seçileni ayarlar. `Current_Trend` gibi hedefe yakın bazı kolonlar model girdisi dışında tutulur.
+4. [visualize_model.py](visualize_model.py) modelin yön değişimlerini fiyat grafiğine işler. [compare_signals.py](compare_signals.py) ise bu değişimlerin kural tabanlı referansa göre zamanlamasını raporlar.
+
+## Depodaki çıktılar
+
+- [Karışıklık matrisi](Confusion%20Matrix.png) ve [öznitelik önem grafiği](Feature%20Importance.png)
+- [ASELS tahmin grafiği](Prediction_ASELS.png) ve [sinyal raporu](signal_report.txt)
+- [Referans sinyallerle karşılaştırma](comparison_report.txt)
+
+## Yerel çalıştırma
+
+Depoda [öznitelik tablosu](ml_filtre_verileri.xlsx) ve kaydedilmiş `fintech_best_model.pkl` bulunduğu için önce raporlama akışını inceleyebilirsiniz. Modeli yüklerken eğitildiği ortamla uyumlu PyCaret ve scikit-learn sürümleri gerekir.
+
+```bash
+python -m pip install -r requirements.txt matplotlib
+python visualize_model.py
+python compare_signals.py
+```
+
+Modeli yeniden eğitmek için `python autoML.py` çalıştırın. Öznitelikleri ham veriden yeniden üretmek için betiğin beklediği `hisse_verileri_2y.xlsx` dosyasını hazırlayıp `python generate_ml_features.py` çalıştırın.
+
+Raporlar kaydedilmiş nihai modelin tarihsel sinyallerini inceler. Eğitim betiği nihai modeli tüm kullanılabilir veriyle yeniden eğitir. Bağımsız performans ölçümü için eğitim dışında bırakılmış ayrı bir dönem gerekir.
