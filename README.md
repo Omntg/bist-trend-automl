@@ -23,6 +23,10 @@ Ham fiyat tablosu → teknik göstergeler ve gecikmeli öznitelikler → PyCaret
 - [ASELS tahmin grafiği](Prediction_ASELS.png) ve [sinyal raporu](signal_report.txt)
 - [Referans sinyallerle karşılaştırma](comparison_report.txt)
 
+Grafikte fiyat serisi üzerinde modelin sınıf değiştirdiği noktalar işaretlenir. Yukarıdaki karşılaştırma raporu bu noktaların kural tabanlı referansa göre zamanlamasını gösterir.
+
+![ASELS fiyat serisi üzerinde modelin tahmin ettiği yön değişimleri](Prediction_ASELS.png)
+
 ## Yerel çalıştırma
 
 Depoda [öznitelik tablosu](ml_filtre_verileri.xlsx) ve kaydedilmiş `fintech_best_model.pkl` bulunduğu için önce raporlama akışını inceleyebilirsiniz. Modeli yüklerken eğitildiği ortamla uyumlu PyCaret ve scikit-learn sürümleri gerekir.
