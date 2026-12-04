@@ -6,6 +6,16 @@ Modelin hedefi, gelecekteki fiyat seviyesinden ziyade teknik kuralların üretti
 
 **Teknolojiler** · Python, pandas, NumPy, PyCaret, scikit-learn, Matplotlib ve openpyxl
 
+## Ne tahmin ediliyor?
+
+Her satır bir hisse ve işlem seansıdır. O satırdaki göstergeler ve geçmiş değerler girdiyi, üç işlem seansı sonraki kural tabanlı trend durumu hedefi oluşturur. **Üç seans modelin tahmin ufkudur.** Rapor ise modelin yön değiştirdiği tarih ile referansın yön değiştirdiği tarihi karşılaştırır. Bu fark her olayda değişebilir.
+
+| İş | Ne zaman çalışır? | Ürettiği çıktı |
+| :--- | :--- | :--- |
+| Öznitelik hazırla | Ham fiyat tablosu güncellendiğinde | Hisse ve tarih bazında eğitim tablosu |
+| Modeli seç ve eğit | Eğitim betiği çalıştırıldığında | Kaydedilmiş sınıflandırıcı ve model değerlendirme grafikleri |
+| Tahminleri karşılaştır | Rapor betikleri çalıştırıldığında | Hisse başına sinyal grafikleri ve tarih farkı raporu |
+
 ## Veri ve model akışı
 
 ```mermaid
