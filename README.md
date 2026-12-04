@@ -1,45 +1,42 @@
-# PYMU · Hisse Trendi Tahmini ve AutoML
+# BIST Trend Tahmini ve AutoML
 
-BIST hisselerinde üç işlem günü sonrasındaki kural tabanlı trend sınıfını tahmin etmek için sınıflandırıcıları karşılaştıran AutoML projesi. Tahmin edilen yön değişimlerinin zamanlamasını referans sinyallerle karşılaştırır.
+Bu proje, BIST hisselerinde **üç işlem seansı sonraki trend durumunu** tahmin eden sınıflandırıcıları karşılaştırır. Araştırma sorusu şu: Model, kural tabanlı trend değişimi oluşmadan önce yön değişimini işaretleyebiliyor mu?
 
-**Teknolojiler** · Python · pandas · NumPy · PyCaret · scikit-learn · Matplotlib
+Modelin hedefi, gelecekteki fiyat seviyesinden ziyade teknik kuralların ürettiği ikili trend durumudur. Günlük tahminler bir seri halinde incelenir. Bu serideki yön değişimleri AL veya SAT işareti olarak raporlanır.
 
-## Mimari
+**Teknolojiler** · Python, pandas, NumPy, PyCaret, scikit-learn, Matplotlib ve openpyxl
+
+## Veri ve model akışı
 
 ```mermaid
 flowchart LR
-    prices["Tarih sıralı hisse verisi"] --> features["Göstergeler ve gecikmeler"]
-    features --> train["PyCaret · model seçimi"]
-    train --> model["Kaydedilmiş sınıflandırıcı"]
-    model --> output["Tahmin grafikleri ve sinyal raporları"]
+    A["Hisse bazında fiyat verisi"] --> B["Teknik göstergeler ve gecikmeler"]
+    B --> C["Üç seans ileri trend etiketi"]
+    C --> D["PyCaret · seçim ve eğitim"]
+    D --> E["Hisse bazında tahmin serisi"]
+    E --> F["Sinyal tarihi ve referans karşılaştırması"]
 ```
 
-Eğitim ve raporlama ayrı betiklerle yürür. Eğitimde modeller F1 skoruyla karşılaştırılır. Raporlamada kaydedilmiş modelin sınıf geçişleri fiyat serisi ve kural tabanlı referansla eşleştirilir.
+| Aşama | Nasıl çalışıyor? |
+| :--- | :--- |
+| **Öznitelik üretimi** | [generate_ml_features.py](generate_ml_features.py) her hisseyi tarihe göre sıralar. FINH, KAMA, BlueLine, HHLL, OVT, LRB ve ZLMA göstergelerinden öznitelikler ve bir ila üç seans gecikmeli değerler üretir. |
+| **Etiket oluşturma** | Kural seti AL veya SAT koşulları oluştuğunda `Current_Trend` durumunu değiştirir. Koşullar sağlanmadığında önceki durum korunur. `TARGET_3D`, bu referans durumun üç işlem satırı sonrasındaki değeridir. |
+| **Model karşılaştırması** | [autoML.py](autoML.py) veriyi tarihe göre sıralar, karıştırmadan %80’ini eğitim bölümüne ayırır ve üç katlı zaman sıralı çapraz doğrulamayla modelleri F1 skoruna göre seçer. `Current_Trend` ve `_PriceAbove` alanları eğitim girdilerinden çıkarılır. |
+| **Sinyal raporu** | [visualize_model.py](visualize_model.py) modelin sınıf geçişlerini fiyat grafiğinde gösterir. [compare_signals.py](compare_signals.py) aynı yöndeki en yakın referans ve model sinyallerini ±7 takvim günlük aralıkta tarih farkıyla karşılaştırır. |
 
-## Nasıl çalışıyor?
+## Kayıtlı sonuçlar
 
-1. [generate_ml_features.py](generate_ml_features.py), her hisseyi tarihe göre sıralar. FINH, KAMA, BlueLine, HHLL, OVT, LRB ve ZLMA temelli özniteliklerin yanı sıra bir, iki ve üç dönem gecikmeli değerleri hesaplar.
-2. Aynı betik, kural tabanlı mevcut trendi üç satır ileriye bakarak `TARGET_3D` etiketi olarak atar. Böylece tahmin hedefi gelecekteki trend sınıfıdır.
-3. [autoML.py](autoML.py), karıştırmasız %80 eğitim bölümü ve zaman sıralı çapraz doğrulama kullanır. Modelleri F1 skoruyla karşılaştırıp seçileni ayarlar. `Current_Trend` gibi hedefe yakın bazı kolonlar model girdisi dışında tutulur.
-4. [visualize_model.py](visualize_model.py) modelin yön değişimlerini fiyat grafiğine işler. [compare_signals.py](compare_signals.py) ise bu değişimlerin kural tabanlı referansa göre zamanlamasını raporlar.
+[![ASELS fiyat serisi ve modelin ürettiği yön değişimi işaretleri](reports/Prediction_ASELS.png)](reports/Prediction_ASELS.png)
 
-## Depodaki çıktılar
+[Kayıtlı karşılaştırma raporunda](reports/comparison_report.txt) ASELS için 6 Kasım 2025 tarihli referans SAT geçişine karşılık model 4 Kasım’da SAT’a dönmüş. Aynı rapor, eşleşme bulunmayan geçişleri de listeliyor.
 
-- [Karışıklık matrisi](Confusion%20Matrix.png) ve [öznitelik önem grafiği](Feature%20Importance.png)
-- [ASELS tahmin grafiği](reports/Prediction_ASELS.png) ve [sinyal raporu](reports/signal_report.txt)
-- [Referans sinyallerle karşılaştırma](reports/comparison_report.txt)
+[Karışıklık matrisi](Confusion%20Matrix.png) · [Öznitelik önem grafiği](Feature%20Importance.png) · [Sinyal dökümü](reports/signal_report.txt)
 
-Grafikte fiyat serisi üzerinde modelin sınıf değiştirdiği noktalar işaretlenir. Yukarıdaki karşılaştırma raporu bu noktaların kural tabanlı referansa göre zamanlamasını gösterir.
-
-![ASELS fiyat serisi üzerinde modelin tahmin ettiği yön değişimleri](reports/Prediction_ASELS.png)
-
-## Klasör yapısı
-
-Eğitim, öznitelik üretimi ve raporlama betikleri kök dizindedir. Hisse bazlı grafikler ve metin raporları `reports/` dizinine yazılır.
+**Sonuçların kapsamı.** Raporlama, tüm kullanılabilir veriyle yeniden eğitilen kayıtlı modeli tarihsel satırlarda çalıştırır. Ayrıca HHLL özniteliği, pivotu sonraki barlarla doğrulayıp pivot tarihine işler. Bu nedenle buradaki tarih farkları tarihsel karşılaştırmadır. Canlı tahmin performansını ölçmek için öznitelikleri yalnız o anda bilinen verilerle üretmek ve modeli eğitim dışında tutulan bir dönem üzerinde değerlendirmek gerekir.
 
 ## Yerel çalıştırma
 
-Depoda [öznitelik tablosu](ml_filtre_verileri.xlsx) ve kaydedilmiş `fintech_best_model.pkl` bulunduğu için önce raporlama akışını inceleyebilirsiniz. Modeli yüklerken eğitildiği ortamla uyumlu PyCaret ve scikit-learn sürümleri gerekir.
+Depoda [öznitelik tablosu](ml_filtre_verileri.xlsx) ve kayıtlı `fintech_best_model.pkl` yer alır. Modellerin eğitildiği ortamla uyumlu bir PyCaret ve scikit-learn kurulumu kullanarak repo kökünden çalıştırın.
 
 ```bash
 python -m pip install -r requirements.txt matplotlib
@@ -47,6 +44,4 @@ python visualize_model.py
 python compare_signals.py
 ```
 
-Modeli yeniden eğitmek için `python autoML.py` çalıştırın. Öznitelikleri ham veriden yeniden üretmek için betiğin beklediği `hisse_verileri_2y.xlsx` dosyasını hazırlayıp `python generate_ml_features.py` çalıştırın.
-
-Raporlar kaydedilmiş nihai modelin tarihsel sinyallerini inceler. Eğitim betiği nihai modeli tüm kullanılabilir veriyle yeniden eğitir. Bağımsız performans ölçümü için eğitim dışında bırakılmış ayrı bir dönem gerekir.
+Grafikler ve sinyal raporları `reports/` dizinine yazılır. Hazır öznitelik tablosuyla yeniden eğitim için `python autoML.py` çalıştırın. Öznitelikleri sıfırdan üretmek için betiğin beklediği `hisse_verileri_2y.xlsx` ham veri dosyasını hazırlayıp `python generate_ml_features.py` komutunu kullanın.
