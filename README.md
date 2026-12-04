@@ -1,14 +1,20 @@
 # PYMU · Hisse Trendi Tahmini ve AutoML
 
-| Başlık | Açıklama |
-| --- | --- |
-| **Projenin amacı** | BIST verilerinden üç işlem günü sonraki kural tabanlı trend sınıfını tahmin eden modelleri karşılaştırmak. |
-| **Ne yapar?** | Göstergeleri hesaplar, F1 skoruyla model seçer ve tahminlerden çıkan yön değişimlerini referans sinyallerle karşılaştırır. |
-| **Kullanılan teknolojiler** | Python, pandas, NumPy, PyCaret, scikit-learn, Matplotlib, openpyxl |
+BIST hisselerinde üç işlem günü sonrasındaki kural tabanlı trend sınıfını tahmin etmek için sınıflandırıcıları karşılaştıran AutoML projesi. Tahmin edilen yön değişimlerinin zamanlamasını referans sinyallerle karşılaştırır.
+
+**Teknolojiler** · Python · pandas · NumPy · PyCaret · scikit-learn · Matplotlib
 
 ## Mimari
 
-Ham fiyat tablosu → teknik göstergeler ve gecikmeli öznitelikler → PyCaret model karşılaştırması ve eğitim → hisse bazında grafik ve metin raporları. Eğitim ve raporlama ayrı betiklerle çalışır.
+```mermaid
+flowchart LR
+    prices["Tarih sıralı hisse verisi"] --> features["Göstergeler ve gecikmeler"]
+    features --> train["PyCaret · model seçimi"]
+    train --> model["Kaydedilmiş sınıflandırıcı"]
+    model --> output["Tahmin grafikleri ve sinyal raporları"]
+```
+
+Eğitim ve raporlama ayrı betiklerle yürür. Eğitimde modeller F1 skoruyla karşılaştırılır. Raporlamada kaydedilmiş modelin sınıf geçişleri fiyat serisi ve kural tabanlı referansla eşleştirilir.
 
 ## Nasıl çalışıyor?
 
